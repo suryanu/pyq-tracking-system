@@ -2,16 +2,13 @@ import pymupdf
 
 class GATEMaterialLoader:
     def load(self, pdf_path) -> str:
-        p = []
+        p = ""
         pno = 0
 
         qp = pymupdf.open(pdf_path)
 
         for page in qp: 
-            p.append(page.get_text())
+            p += (page.get_text())
         
+        cleaned_p = p.replace("\n", "\\n")
         return p
-            
-
-obj = GATEMaterialLoader()
-print(obj.load("/home/surya/pyq-tracking-system/pdfs/CS12025.pdf"))
